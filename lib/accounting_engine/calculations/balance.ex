@@ -35,11 +35,16 @@ defmodule AccountingEngine.Calculations.Balance do
   Verifies if the materialized balance matches the calculated balance.
   """
   def verify_materialized_balance(entity_id, account_id, period_id) do
+    # Convert UUID strings to binary for Postgrex
+    {:ok, entity_uuid} = Ecto.UUID.dump(entity_id)
+    {:ok, account_uuid} = Ecto.UUID.dump(account_id)
+    {:ok, period_uuid} = Ecto.UUID.dump(period_id)
+
     # This query fetches from the materialized table
     mat_query = "SELECT balance FROM account_balances WHERE entity_id = $1 AND account_id = $2 AND period_id = $3"
 
     with {:ok, calculated} <- calculate_account_balance(entity_id, account_id, period_id),
-         {:ok, result} <- Repo.query(mat_query, [entity_id, account_id, period_id]) do
+         {:ok, result} <- Repo.query(mat_query, [entity_uuid, account_uuid, period_uuid]) do
 
       materialized = case result.rows do
         [[bal]] -> bal

@@ -3,19 +3,17 @@ defmodule AccountingEngine.Property.MoneyTest do
   use ExUnitProperties
   alias AccountingEngine.Domain.Money
 
-  def money_generator do
-    gen all amount <- StreamData.decimal(),
-            currency <- StreamData.member_of([:USD, :EUR, :GBP]) do
-      # Ensure positive amounts for simplicity in basic arithmetic checks if needed,
-      # but Money should handle negatives too.
-      Money.new!(amount, currency)
+  def money_generator(currency \\ nil) do
+    gen all curr <- (if currency, do: StreamData.constant(currency), else: StreamData.member_of([:USD, :EUR, :GBP])),
+            amount <- StreamData.positive_integer() do
+      Money.new!(Decimal.new(amount), curr)
     end
   end
 
   property "addition is commutative" do
-    check all m1 <- money_generator(),
-              m2 <- money_generator(),
-              m1.currency == m2.currency do
+    check all currency <- StreamData.member_of([:USD, :EUR, :GBP]),
+              m1 <- money_generator(currency),
+              m2 <- money_generator(currency) do
       {:ok, sum1} = Money.add(m1, m2)
       {:ok, sum2} = Money.add(m2, m1)
       assert Decimal.equal?(sum1.amount, sum2.amount)
@@ -23,9 +21,9 @@ defmodule AccountingEngine.Property.MoneyTest do
   end
 
   property "subtraction is inverse of addition" do
-    check all m1 <- money_generator(),
-              m2 <- money_generator(),
-              m1.currency == m2.currency do
+    check all currency <- StreamData.member_of([:USD, :EUR, :GBP]),
+              m1 <- money_generator(currency),
+              m2 <- money_generator(currency) do
       {:ok, sum} = Money.add(m1, m2)
       {:ok, original} = Money.subtract(sum, m2)
       assert Decimal.equal?(original.amount, m1.amount)

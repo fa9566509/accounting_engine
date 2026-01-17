@@ -3,6 +3,7 @@ defmodule AccountingEngine.Schema.JournalEntry do
   import Ecto.Changeset
 
   @primary_key {:id, Ecto.UUID, autogenerate: true}
+  @foreign_key_type Ecto.UUID
   schema "journal_entries" do
     field :entry_number, :integer
     field :entry_date, :date
@@ -23,7 +24,7 @@ defmodule AccountingEngine.Schema.JournalEntry do
     belongs_to :entity, AccountingEngine.Schema.Entity
     belongs_to :period, AccountingEngine.Schema.AccountingPeriod, foreign_key: :period_id
     belongs_to :reversal_of_entry, AccountingEngine.Schema.JournalEntry, foreign_key: :reversal_of
-    has_one :reversed_by_entry, AccountingEngine.Schema.JournalEntry, foreign_key: :reversed_by
+    belongs_to :reversed_by_entry, AccountingEngine.Schema.JournalEntry, foreign_key: :reversed_by
 
     has_many :lines, AccountingEngine.Schema.JournalLine, on_replace: :delete
 

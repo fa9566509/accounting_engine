@@ -4,6 +4,7 @@ defmodule AccountingEngine.Schema.Account do
   alias AccountingEngine.Domain.AccountType
 
   @primary_key {:id, Ecto.UUID, autogenerate: true}
+  @foreign_key_type Ecto.UUID
   schema "accounts" do
     field :account_code, :string
     field :account_name, :string

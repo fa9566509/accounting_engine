@@ -11,6 +11,9 @@ config :accounting_engine,
   ecto_repos: [AccountingEngine.Repo],
   generators: [timestamp_type: :utc_datetime]
 
+config :ex_cldr,
+  default_backend: AccountingEngine.Cldr
+
 config :accounting_engine, Oban,
   repo: AccountingEngine.Repo,
   plugins: [Oban.Plugins.Pruner],

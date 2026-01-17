@@ -8,9 +8,9 @@ defmodule AccountingEngine.Domain.JournalLine do
   typedstruct enforce: true do
     field :id, Ecto.UUID.t()
     field :account_id, Ecto.UUID.t()
-    field :debit_amount, Money.t() | nil
-    field :credit_amount, Money.t() | nil
-    field :memo, String.t() | nil
+    field :debit_amount, Money.t() | nil, default: nil
+    field :credit_amount, Money.t() | nil, default: nil
+    field :memo, String.t() | nil, default: nil
     field :dimension_values, map(), default: %{}
   end
 

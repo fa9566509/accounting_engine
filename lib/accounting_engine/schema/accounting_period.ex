@@ -3,6 +3,7 @@ defmodule AccountingEngine.Schema.AccountingPeriod do
   import Ecto.Changeset
 
   @primary_key {:id, Ecto.UUID, autogenerate: true}
+  @foreign_key_type Ecto.UUID
   schema "accounting_periods" do
     field :period_name, :string
     field :start_date, :date
@@ -19,7 +20,7 @@ defmodule AccountingEngine.Schema.AccountingPeriod do
     field :closing_checksum, :string
 
     belongs_to :entity, AccountingEngine.Schema.Entity
-    has_many :journal_entries, AccountingEngine.Schema.JournalEntry
+    has_many :journal_entries, AccountingEngine.Schema.JournalEntry, foreign_key: :period_id
 
     timestamps(type: :utc_datetime)
   end

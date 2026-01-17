@@ -3,6 +3,7 @@ defmodule AccountingEngine.Schema.Entity do
   import Ecto.Changeset
 
   @primary_key {:id, Ecto.UUID, autogenerate: true}
+  @foreign_key_type Ecto.UUID
   schema "entities" do
     field :entity_code, :string
     field :legal_name, :string

@@ -3,6 +3,7 @@ defmodule AccountingEngine.Schema.JournalLine do
   import Ecto.Changeset
 
   @primary_key {:id, Ecto.UUID, autogenerate: true}
+  @foreign_key_type Ecto.UUID
   schema "journal_lines" do
     field :line_number, :integer
     field :debit_amount, :decimal

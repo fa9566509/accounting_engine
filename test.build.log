@@ -1,0 +1,119 @@
+Running ExUnit with seed: 213147, max_cases: 16
+
+    warning: ExUnit.Case.register_test/4 is deprecated. Use register_test/6 instead
+    Γöé
+ 55 Γöé   property "validly generated entries are balanced" do
+    Γöé   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Γöé
+    ΓööΓöÇ test/property/journal_entry_test.exs:55: AccountingEngine.Property.JournalEntryTest (module)
+
+    warning: ExUnit.Case.register_test/4 is deprecated. Use register_test/6 instead
+    Γöé
+ 13 Γöé   property "addition is commutative" do
+    Γöé   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Γöé
+    ΓööΓöÇ test/property/money_test.exs:13: AccountingEngine.Property.MoneyTest (module)
+
+    warning: ExUnit.Case.register_test/4 is deprecated. Use register_test/6 instead
+    Γöé
+ 23 Γöé   property "subtraction is inverse of addition" do
+    Γöé   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Γöé
+    ΓööΓöÇ test/property/money_test.exs:23: AccountingEngine.Property.MoneyTest (module)
+
+    warning: ExUnit.Case.register_test/4 is deprecated. Use register_test/6 instead
+    Γöé
+ 72 Γöé   property "unbalanced entries are rejected" do
+    Γöé   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Γöé
+    ΓööΓöÇ test/property/journal_entry_test.exs:72: AccountingEngine.Property.JournalEntryTest (module)
+
+    warning: ExUnit.Case.register_test/4 is deprecated. Use register_test/6 instead
+    Γöé
+ 33 Γöé   property "zero is additive identity" do
+    Γöé   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Γöé
+    ΓööΓöÇ test/property/money_test.exs:33: AccountingEngine.Property.MoneyTest (module)
+
+    warning: variable "split_idx" is unused (if the variable is not meant to be used, prefix it with an underscore)
+    Γöé
+ 34 Γöé             split_idx <- StreamData.integer(1..5) do
+    Γöé             ~
+    Γöé
+    ΓööΓöÇ test/property/journal_entry_test.exs:34:13: AccountingEngine.Property.JournalEntryTest.balanced_lines_gen/1
+
+.........
+
+  1) property subtraction is inverse of addition (AccountingEngine.Property.MoneyTest)
+     test/property/money_test.exs:23
+     ** (StreamData.FilterTooNarrowError) too many consecutive elements were filtered out.
+      To avoid this:
+
+       * make sure the generation space contains enough values that the chance of a generated
+         value being filtered out is small. For example, don't generate all integers and filter
+         out odd ones in order to have a generator of even integers (since you'd be taking out
+         half the generation space).
+
+       * keep an eye on how the generation size affects the generator being filtered. For
+         example, you might be filtering out only a handful of values from the generation space,
+         but small generation sizes might make the generation space much smaller hence increasing
+         the probability of values that you'd filter out being generated.
+
+       * try to restructure your generator so that instead of generating many values and taking
+         out the ones you don't want, you instead generate values and turn all of them into
+         values that are suitable. For example, multiply integers by two to have a generator of
+         even values instead of filtering out all odd integers.
+
+
+     code: check all m1 <- money_generator(),
+     stacktrace:
+       test/property/money_test.exs:26: anonymous fn/4 in AccountingEngine.Property.MoneyTest."property subtraction is inverse of addition"/1
+       (stream_data 0.6.0) lib/stream_data/lazy_tree.ex:67: StreamData.LazyTree.filter_map/2
+       (stream_data 0.6.0) lib/stream_data.ex:389: StreamData.bind_filter/5
+       (stream_data 0.6.0) lib/stream_data.ex:360: anonymous fn/5 in StreamData.bind_filter/3
+       (stream_data 0.6.0) lib/stream_data.ex:203: anonymous fn/3 in StreamData.bind_filter/5
+       (stream_data 0.6.0) lib/stream_data/lazy_tree.ex:36: StreamData.LazyTree.map/2
+       (stream_data 0.6.0) lib/stream_data.ex:393: StreamData.bind_filter/5
+       (stream_data 0.6.0) lib/stream_data.ex:360: anonymous fn/5 in StreamData.bind_filter/3
+       (stream_data 0.6.0) lib/stream_data.ex:203: StreamData.check_all/7
+       test/property/money_test.exs:24: (test)
+
+
+
+  2) property addition is commutative (AccountingEngine.Property.MoneyTest)
+     test/property/money_test.exs:13
+     ** (StreamData.FilterTooNarrowError) too many consecutive elements were filtered out.
+      To avoid this:
+
+       * make sure the generation space contains enough values that the chance of a generated
+         value being filtered out is small. For example, don't generate all integers and filter
+         out odd ones in order to have a generator of even integers (since you'd be taking out
+         half the generation space).
+
+       * keep an eye on how the generation size affects the generator being filtered. For
+         example, you might be filtering out only a handful of values from the generation space,
+         but small generation sizes might make the generation space much smaller hence increasing
+         the probability of values that you'd filter out being generated.
+
+       * try to restructure your generator so that instead of generating many values and taking
+         out the ones you don't want, you instead generate values and turn all of them into
+         values that are suitable. For example, multiply integers by two to have a generator of
+         even values instead of filtering out all odd integers.
+
+
+     code: check all m1 <- money_generator(),
+     stacktrace:
+       test/property/money_test.exs:16: anonymous fn/4 in AccountingEngine.Property.MoneyTest."property addition is commutative"/1
+       (stream_data 0.6.0) lib/stream_data/lazy_tree.ex:67: StreamData.LazyTree.filter_map/2
+       (stream_data 0.6.0) lib/stream_data.ex:389: StreamData.bind_filter/5
+       (stream_data 0.6.0) lib/stream_data.ex:360: anonymous fn/5 in StreamData.bind_filter/3
+       (stream_data 0.6.0) lib/stream_data.ex:203: anonymous fn/3 in StreamData.bind_filter/5
+       (stream_data 0.6.0) lib/stream_data/lazy_tree.ex:36: StreamData.LazyTree.map/2
+       (stream_data 0.6.0) lib/stream_data.ex:393: StreamData.bind_filter/5
+       (stream_data 0.6.0) lib/stream_data.ex:360: anonymous fn/5 in StreamData.bind_filter/3
+       (stream_data 0.6.0) lib/stream_data.ex:203: StreamData.check_all/7
+       test/property/money_test.exs:14: (test)
+
+...
+Finished in 0.6 seconds (0.5s async, 0.1s sync)
+5 properties, 9 tests, 2 failures
